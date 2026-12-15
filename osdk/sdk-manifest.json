@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kamado-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKamado",
+  "ontologySha256": "5bfe18df51b2f5209dc5e2dfc43a3f40011e00730e7a1376e1c8765d3bb68403",
+  "ontologyMetadataSha256": "915d63ca3d91f0367b74606efe736e12a04114eae4683ad9a8500f9f9adee7e1",
+  "sdkTreeSha256": "4b023dd2317a6016acd46f2a8e818786bda7c6231de038c94ec9f94f0978a08c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e98a13812ba3cb58865bb977fff2856dc3a98b0e1f5a266b93afb216bc518641"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e16fb26ad63ea28a37c6e3e468d6d8051e5956fdff46109c060d10ffe73e4e44"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "bbbbdaa087dfe5437a79e37f3ffc6efadd191ea91982b88d54c98862a66b8f76"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizeDecommission.ts",
+      "sha256": "d145a7804d927a83142a9a98610658151002731b5850343601212bb2184f7fbf"
+    },
+    {
+      "path": "sdk/ontology/actions/computeCarbonBalance.ts",
+      "sha256": "a9035e63ce8544d6297cd2c75dd4013c5fd105cbeb0ecb34cafc2ef5250e62c5"
+    },
+    {
+      "path": "sdk/ontology/actions/flagFossilRefusal.ts",
+      "sha256": "49535419756f5b9f1254475fa2696bdf9ede8e620d988e91c50a668ba646d4b2"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateSynthesisRun.ts",
+      "sha256": "171f39aeeea1554790db69067c4c45085f2de1bab43036e791bd9e5afeefb1db"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAssetObservation.ts",
+      "sha256": "3354472443a5d3ab53d735cd483c3692526899913ede70b404366d8adeaceb24"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "aec6710d1bbba835885073c7497c189373b001f4a2743d96826ab58937aeb0b8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0dd3866e4c7629fec76bd8446946047fb383c3d39d556e47188d28d1bfcd1da1"
+    },
+    {
+      "path": "sdk/ontology/objects/CarbonBalance.ts",
+      "sha256": "4c2b1c8aeeecbd8ecc16838a78f5b67ce4897f78842190e2f5219ea30aad3976"
+    },
+    {
+      "path": "sdk/ontology/objects/DecommissionPlan.ts",
+      "sha256": "634e4145587b762921224d2a13d1518aeea6d91b1760028d4ca407773cb4250b"
+    },
+    {
+      "path": "sdk/ontology/objects/FeedstockProvenance.ts",
+      "sha256": "955c3b43762081e8528c9ab0cedc91f3fa4455fc08db4eef5c3bfde7c22c45f0"
+    },
+    {
+      "path": "sdk/ontology/objects/RefineryAsset.ts",
+      "sha256": "867bae92e3ec4b720059a11f8a66a9f88848e3fd6d3ec00ca3217811e8050e9c"
+    },
+    {
+      "path": "sdk/ontology/objects/RefineryUnit.ts",
+      "sha256": "76619b9419fed9d4428ec4c0124e914f3d01a08bb1cc96dc0d9376148f16e58f"
+    },
+    {
+      "path": "sdk/ontology/objects/SynthesisRun.ts",
+      "sha256": "8aff516326faedd2f78ed0be90ad8df9714ab4c5cfc0949d13700b2f6cb8bae5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
