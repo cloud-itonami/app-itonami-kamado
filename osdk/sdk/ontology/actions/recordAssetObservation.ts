@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordAssetObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assetCategory: {
-      displayName: 'AssetCategory';
+    assetName: {
+      displayName: 'AssetName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,22 +53,34 @@ export namespace recordAssetObservation {
       nullable: false;
       type: 'string';
     };
-    lastObservedAt: {
-      displayName: 'LastObservedAt';
+    lastObservationAt: {
+      displayName: 'LastObservationAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    maintenanceRequired: {
-      displayName: 'MaintenanceRequired';
+    observationCount: {
+      displayName: 'ObservationCount';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'integer';
     };
-    observationState: {
-      displayName: 'ObservationState';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    operationalStatus: {
+      displayName: 'OperationalStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +98,12 @@ export namespace recordAssetObservation {
   };
 
   /**
-   * Log a new observation against a refinery asset and advance the asset observation state machine.
+   * Appends a timestamped observation to the refinery asset and increments the observation count.
    */
   export interface Params {
-    readonly assetCategory: ActionParam.PrimitiveType<'string'>;
+    readonly assetName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +115,15 @@ export namespace recordAssetObservation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastObservedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly lastObservationAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly maintenanceRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly observationCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly observationState: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly operationalStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace recordAssetObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a new observation against a refinery asset and advance the asset observation state machine.
+     * Appends a timestamped observation to the refinery asset and increments the observation count.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAssetObservation.Params,
@@ -124,28 +148,31 @@ export namespace recordAssetObservation {
 }
 
 /**
- * Log a new observation against a refinery asset and advance the asset observation state machine.
+ * Appends a timestamped observation to the refinery asset and increments the observation count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assetCategory
+ * @param {ActionParam.PrimitiveType<"string">} assetName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} lastObservedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [maintenanceRequired]
- * @param {ActionParam.PrimitiveType<"string">} observationState
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastObservationAt
+ * @param {ActionParam.PrimitiveType<"integer">} [observationCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} operationalStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordAssetObservation extends ActionDefinition<recordAssetObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAssetObservation';
-    description: 'Log a new observation against a refinery asset and advance the asset observation state machine.';
+    description: 'Appends a timestamped observation to the refinery asset and increments the observation count.';
     displayName: 'Record Asset Observation';
     modifiedEntities: {
       RefineryAsset: {

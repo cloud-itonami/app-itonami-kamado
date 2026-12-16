@@ -17,23 +17,38 @@ import type {
 
 export namespace DecommissionPlan {
   export type PropertyKeys =
+    | 'authorizedBy'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fossilRefusalFlag'
     | 'governanceStatus'
-    | 'plannedCompletionDate'
-    | 'plannedStartDate'
-    | 'roboticDecommissionEnabled'
-    | 'transitionBridgeActive'
+    | 'ontologyVerificationState'
+    | 'planStatus'
+    | 'repositoryAnchorId'
+    | 'roboticMilestones'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly refineryUnit: $SingleLinkAccessor<RefineryUnit>;
+    readonly refineryUnits: RefineryUnit.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AuthorizedBy'
+     */
+    readonly authorizedBy: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,33 +76,39 @@ export namespace DecommissionPlan {
     /**
      *   property status: active
      *
+     *   display name: 'FossilRefusalFlag'
+     */
+    readonly fossilRefusalFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedCompletionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedCompletionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedStartDate'
+     *   display name: 'PlanStatus'
      */
-    readonly plannedStartDate: $PropType['timestamp'] | undefined;
+    readonly planStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoboticDecommissionEnabled'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly roboticDecommissionEnabled: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransitionBridgeActive'
+     *   display name: 'RoboticMilestones'
      */
-    readonly transitionBridgeActive: $PropType['boolean'] | undefined;
+    readonly roboticMilestones: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface DecommissionPlan extends $ObjectTypeDefinition {
     strictProps: DecommissionPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DecommissionPlan';
-    description: 'A structured plan for retiring a fossil refinery unit, including robotic decommissioning and transition scheduling.';
+    description: 'Governed plan for retiring a fossil refinery unit, tracking authorization gates and robotic decommissioning milestones.';
     displayName: 'Decommission Plan';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,30 @@ export interface DecommissionPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      refineryUnit: $ObjectMetadata.Link<RefineryUnit, false>;
+      refineryUnits: $ObjectMetadata.Link<RefineryUnit, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AuthorizedBy'
+       */
+      authorizedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +211,39 @@ export interface DecommissionPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FossilRefusalFlag'
+       */
+      fossilRefusalFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedCompletionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedCompletionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedStartDate'
+       *   display name: 'PlanStatus'
        */
-      plannedStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      planStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoboticDecommissionEnabled'
+       *   display name: 'RepositoryAnchorId'
        */
-      roboticDecommissionEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransitionBridgeActive'
+       *   display name: 'RoboticMilestones'
        */
-      transitionBridgeActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      roboticMilestones: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

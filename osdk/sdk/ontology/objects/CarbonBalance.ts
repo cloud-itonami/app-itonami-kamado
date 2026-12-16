@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SynthesisRun } from './SynthesisRun.js';
+import type { RefineryUnit } from './RefineryUnit.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +20,37 @@ import type {
 
 export namespace CarbonBalance {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'computedAt'
     | 'createdAt'
+    | 'd3Compliant'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fateEmissions'
     | 'governanceStatus'
     | 'netEmissions'
+    | 'ontologyVerificationState'
     | 'originEmissions'
     | 'processEmissions'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly synthesisRun: $SingleLinkAccessor<SynthesisRun>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly refineryUnit: $SingleLinkAccessor<RefineryUnit>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly synthesisRuns: SynthesisRun.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +63,12 @@ export namespace CarbonBalance {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'D3Compliant'
+     */
+    readonly d3Compliant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,6 +108,12 @@ export namespace CarbonBalance {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OriginEmissions'
      */
     readonly originEmissions: $PropType['double'] | undefined;
@@ -95,6 +123,12 @@ export namespace CarbonBalance {
      *   display name: 'ProcessEmissions'
      */
     readonly processEmissions: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +171,7 @@ export interface CarbonBalance extends $ObjectTypeDefinition {
     strictProps: CarbonBalance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CarbonBalance';
-    description: 'Computed carbon accounting record for a synthesis run, decomposing emissions into origin, process, and fate components.';
+    description: 'Net tCO₂e accounting record per tonne of product, decomposing origin, process, and fate emissions into a D3-compliant total.';
     displayName: 'Carbon Balance';
     icon: {
       type: 'blueprint';
@@ -146,18 +180,27 @@ export interface CarbonBalance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      synthesisRun: $ObjectMetadata.Link<SynthesisRun, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      refineryUnit: $ObjectMetadata.Link<RefineryUnit, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      synthesisRuns: $ObjectMetadata.Link<SynthesisRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +213,12 @@ export interface CarbonBalance extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'D3Compliant'
+       */
+      d3Compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,6 +258,12 @@ export interface CarbonBalance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OriginEmissions'
        */
       originEmissions: $PropertyDef<'double', 'nullable', 'single'>;
@@ -218,6 +273,12 @@ export interface CarbonBalance extends $ObjectTypeDefinition {
        *   display name: 'ProcessEmissions'
        */
       processEmissions: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,29 +17,38 @@ import type {
 
 export namespace RefineryAsset {
   export type PropertyKeys =
-    | 'assetCategory'
+    | 'assetName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastObservedAt'
-    | 'maintenanceRequired'
-    | 'observationState'
+    | 'lastObservationAt'
+    | 'observationCount'
+    | 'ontologyVerificationState'
+    | 'operationalStatus'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly refineryUnit: $SingleLinkAccessor<RefineryUnit>;
+    readonly refineryUnits: RefineryUnit.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetCategory'
+     *   display name: 'AssetName'
      */
-    readonly assetCategory: $PropType['string'] | undefined;
+    readonly assetName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace RefineryAsset {
     /**
      *   property status: active
      *
-     *   display name: 'LastObservedAt'
+     *   display name: 'LastObservationAt'
      */
-    readonly lastObservedAt: $PropType['timestamp'] | undefined;
+    readonly lastObservationAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceRequired'
+     *   display name: 'ObservationCount'
      */
-    readonly maintenanceRequired: $PropType['boolean'] | undefined;
+    readonly observationCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationState'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observationState: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperationalStatus'
+     */
+    readonly operationalStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface RefineryAsset extends $ObjectTypeDefinition {
     strictProps: RefineryAsset.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RefineryAsset';
-    description: 'An observable asset within the Kamado refinery, tracked via the asset observation state machine.';
+    description: 'Physical refinery asset record tracking observation state, operational status, and decommissioning linkage.';
     displayName: 'Refinery Asset';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface RefineryAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      refineryUnit: $ObjectMetadata.Link<RefineryUnit, false>;
+      refineryUnits: $ObjectMetadata.Link<RefineryUnit, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,15 @@ export interface RefineryAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssetCategory'
+       *   display name: 'AssetName'
        */
-      assetCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      assetName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface RefineryAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastObservedAt'
+       *   display name: 'LastObservationAt'
        */
-      lastObservedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastObservationAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceRequired'
+       *   display name: 'ObservationCount'
        */
-      maintenanceRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      observationCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationState'
+       *   display name: 'OntologyVerificationState'
        */
-      observationState: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperationalStatus'
+       */
+      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

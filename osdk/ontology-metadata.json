@@ -2,7 +2,7 @@
   "actionTypes": {
     "authorize-decommission": {
       "apiName": "authorize-decommission",
-      "description": "Create and activate a decommission plan for a refinery unit, optionally enabling robotic decommissioning.",
+      "description": "Sets the decommission plan status to AUTHORIZED and records the authorizing governance actor.",
       "displayName": "Authorize Decommission",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "authorizedBy": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuthorizedBy",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -65,6 +83,15 @@
             }
           }
         },
+        "fossilRefusalFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "FossilRefusalFlag",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -100,40 +127,40 @@
             }
           }
         },
-        "plannedCompletionDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PlannedCompletionDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "plannedStartDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PlannedStartDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "roboticDecommissionEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "RoboticDecommissionEnabled",
-          "required": true,
-          "typeClasses": []
-        },
-        "transitionBridgeActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "TransitionBridgeActive",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "planStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roboticMilestones": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RoboticMilestones",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "compute-carbon-balance": {
       "apiName": "compute-carbon-balance",
-      "description": "Calculate origin, process, and fate emissions for a synthesis run and produce a carbon balance record.",
+      "description": "Recalculates net tCO₂e from origin, process, and fate components and evaluates D3 compliance.",
       "displayName": "Compute Carbon Balance",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "computedAt": {
           "dataType": {
             "type": "timestamp"
@@ -185,6 +221,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "d3Compliant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "D3Compliant",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -285,6 +330,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "originEmissions": {
           "dataType": {
             "type": "double"
@@ -301,6 +355,15 @@
           "description": "",
           "displayName": "ProcessEmissions",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -327,22 +390,31 @@
     },
     "flag-fossil-refusal": {
       "apiName": "flag-fossil-refusal",
-      "description": "Mark a feedstock provenance record as refused fossil material, enforcing the closed-loop constraint.",
+      "description": "Records a formal fossil feedstock refusal flag on the decommission plan.",
       "displayName": "Flag Fossil Refusal",
       "operations": [
         {
-          "objectTypeApiName": "FeedstockProvenance",
+          "objectTypeApiName": "DecommissionPlan",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "acquisitionDate": {
+        "authorizedBy": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AcquisitionDate",
+          "displayName": "AuthorizedBy",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -399,6 +471,15 @@
             }
           }
         },
+        "fossilRefusalFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "FossilRefusalFlag",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -434,30 +515,39 @@
             }
           }
         },
-        "harvestRegion": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HarvestRegion",
-          "required": true,
-          "typeClasses": []
-        },
-        "isFossilRefused": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFossilRefused",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sourceType": {
+        "planStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceType",
+          "displayName": "PlanStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roboticMilestones": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RoboticMilestones",
           "required": true,
           "typeClasses": []
         },
@@ -485,7 +575,7 @@
     },
     "initiate-synthesis-run": {
       "apiName": "initiate-synthesis-run",
-      "description": "Create a new synthesis run record and bind it to a refinery unit and feedstock provenance.",
+      "description": "Creates a new synthesis run in INITIATED state with feedstock mass and product mass parameters.",
       "displayName": "Initiate Synthesis Run",
       "operations": [
         {
@@ -494,6 +584,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -501,15 +609,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "d3Compliant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "D3Compliant",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -601,12 +700,12 @@
             }
           }
         },
-        "netCarbonEmissions": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "NetCarbonEmissions",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -619,13 +718,31 @@
           "required": true,
           "typeClasses": []
         },
-        "runTimestamp": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RunTimestamp",
-          "required": true,
+          "displayName": "StartedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -652,7 +769,7 @@
     },
     "record-asset-observation": {
       "apiName": "record-asset-observation",
-      "description": "Log a new observation against a refinery asset and advance the asset observation state machine.",
+      "description": "Appends a timestamped observation to the refinery asset and increments the observation count.",
       "displayName": "Record Asset Observation",
       "operations": [
         {
@@ -661,13 +778,22 @@
         }
       ],
       "parameters": {
-        "assetCategory": {
+        "assetName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetCategory",
+          "displayName": "AssetName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -759,31 +885,49 @@
             }
           }
         },
-        "lastObservedAt": {
+        "lastObservationAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastObservedAt",
+          "displayName": "LastObservationAt",
           "required": true,
           "typeClasses": []
         },
-        "maintenanceRequired": {
+        "observationCount": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "MaintenanceRequired",
+          "displayName": "ObservationCount",
           "required": false,
           "typeClasses": []
         },
-        "observationState": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservationState",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationalStatus",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -811,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kamado under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CarbonBalance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -930,12 +1066,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "synthesisRun",
-          "cardinality": "ONE",
-          "displayName": "synthesisRun",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SynthesisRun.run-yields-carbon-balance.CarbonBalance",
+          "apiName": "synthesisRuns",
+          "cardinality": "MANY",
+          "displayName": "synthesisRuns",
+          "linkTypeRid": "ri.CarbonBalance.carbon-balance-for-synthesis-run.SynthesisRun",
           "objectTypeApiName": "SynthesisRun",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "refineryUnit",
+          "cardinality": "ONE",
+          "displayName": "refineryUnit",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RefineryUnit.refinery-unit-hosts-carbon-balance.CarbonBalance",
+          "objectTypeApiName": "RefineryUnit",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kamado-carbon-refining-to-repository-anchor.CarbonBalance",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kamado-carbon-refining-to-canonical-parent.CarbonBalance",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -943,7 +1105,7 @@
         "aliases": [],
         "apiName": "CarbonBalance",
         "datasources": [],
-        "description": "Computed carbon accounting record for a synthesis run, decomposing emissions into origin, process, and fate components.",
+        "description": "Net tCO₂e accounting record per tonne of product, decomposing origin, process, and fate emissions into a D3-compliant total.",
         "displayName": "Carbon Balance",
         "icon": {
           "color": "#2D72D2",
@@ -953,6 +1115,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CarbonBalance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "computedAt": {
             "dataType": {
               "type": "timestamp"
@@ -971,6 +1145,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CarbonBalance.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "d3Compliant": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "D3Compliant",
+            "rid": "ri.CarbonBalance.d3Compliant",
             "status": {
               "type": "active"
             },
@@ -1049,6 +1235,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CarbonBalance.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "originEmissions": {
             "dataType": {
               "type": "double"
@@ -1067,6 +1265,18 @@
             },
             "displayName": "ProcessEmissions",
             "rid": "ri.CarbonBalance.processEmissions",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CarbonBalance.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1107,7 +1317,7 @@
     "DecommissionPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1116,11 +1326,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "refineryUnit",
-          "cardinality": "ONE",
-          "displayName": "refineryUnit",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RefineryUnit.unit-scheduled-for-decommission.DecommissionPlan",
+          "apiName": "refineryUnits",
+          "cardinality": "MANY",
+          "displayName": "refineryUnits",
+          "linkTypeRid": "ri.DecommissionPlan.decommission-plan-covers-refinery-unit.RefineryUnit",
           "objectTypeApiName": "RefineryUnit",
           "status": "ACTIVE"
         }
@@ -1129,7 +1338,7 @@
         "aliases": [],
         "apiName": "DecommissionPlan",
         "datasources": [],
-        "description": "A structured plan for retiring a fossil refinery unit, including robotic decommissioning and transition scheduling.",
+        "description": "Governed plan for retiring a fossil refinery unit, tracking authorization gates and robotic decommissioning milestones.",
         "displayName": "Decommission Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1139,6 +1348,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "authorizedBy": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AuthorizedBy",
+            "rid": "ri.DecommissionPlan.authorizedBy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DecommissionPlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1187,6 +1420,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fossilRefusalFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "FossilRefusalFlag",
+            "rid": "ri.DecommissionPlan.fossilRefusalFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1199,48 +1444,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plannedCompletionDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PlannedCompletionDate",
-            "rid": "ri.DecommissionPlan.plannedCompletionDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DecommissionPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plannedStartDate": {
+          "planStatus": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PlannedStartDate",
-            "rid": "ri.DecommissionPlan.plannedStartDate",
+            "displayName": "PlanStatus",
+            "rid": "ri.DecommissionPlan.planStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roboticDecommissionEnabled": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RoboticDecommissionEnabled",
-            "rid": "ri.DecommissionPlan.roboticDecommissionEnabled",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DecommissionPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transitionBridgeActive": {
+          "roboticMilestones": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "TransitionBridgeActive",
-            "rid": "ri.DecommissionPlan.transitionBridgeActive",
+            "displayName": "RoboticMilestones",
+            "rid": "ri.DecommissionPlan.roboticMilestones",
             "status": {
               "type": "active"
             },
@@ -1281,7 +1526,7 @@
     "FeedstockProvenance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1290,11 +1535,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "synthesisRun",
-          "cardinality": "ONE",
-          "displayName": "synthesisRun",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SynthesisRun.run-consumes-provenance.FeedstockProvenance",
+          "apiName": "synthesisRuns",
+          "cardinality": "MANY",
+          "displayName": "synthesisRuns",
+          "linkTypeRid": "ri.FeedstockProvenance.feedstock-provenance-feeds-synthesis-run.SynthesisRun",
           "objectTypeApiName": "SynthesisRun",
           "status": "ACTIVE"
         }
@@ -1303,7 +1547,7 @@
         "aliases": [],
         "apiName": "FeedstockProvenance",
         "datasources": [],
-        "description": "Origin record for a carbon feedstock, distinguishing biogenic from geological (fossil) sources.",
+        "description": "Origin and geological-storage history of a carbon feedstock, establishing whether it is biogenic or fossil-derived.",
         "displayName": "Feedstock Provenance",
         "icon": {
           "color": "#2D72D2",
@@ -1313,12 +1557,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acquisitionDate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AcquisitionDate",
-            "rid": "ri.FeedstockProvenance.acquisitionDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FeedstockProvenance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "carbonContent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CarbonContent",
+            "rid": "ri.FeedstockProvenance.carbonContent",
             "status": {
               "type": "active"
             },
@@ -1373,6 +1629,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "geologicalAgeMa": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GeologicalAgeMa",
+            "rid": "ri.FeedstockProvenance.geologicalAgeMa",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1385,24 +1653,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "harvestRegion": {
+          "ingestedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "HarvestRegion",
-            "rid": "ri.FeedstockProvenance.harvestRegion",
+            "displayName": "IngestedAt",
+            "rid": "ri.FeedstockProvenance.ingestedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFossilRefused": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsFossilRefused",
-            "rid": "ri.FeedstockProvenance.isFossilRefused",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FeedstockProvenance.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FeedstockProvenance.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1455,7 +1735,7 @@
     "RefineryAsset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1464,11 +1744,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "refineryUnit",
-          "cardinality": "ONE",
-          "displayName": "refineryUnit",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RefineryUnit.unit-contains-asset.RefineryAsset",
+          "apiName": "refineryUnits",
+          "cardinality": "MANY",
+          "displayName": "refineryUnits",
+          "linkTypeRid": "ri.RefineryAsset.refinery-asset-contains-refinery-unit.RefineryUnit",
           "objectTypeApiName": "RefineryUnit",
           "status": "ACTIVE"
         }
@@ -1477,7 +1756,7 @@
         "aliases": [],
         "apiName": "RefineryAsset",
         "datasources": [],
-        "description": "An observable asset within the Kamado refinery, tracked via the asset observation state machine.",
+        "description": "Physical refinery asset record tracking observation state, operational status, and decommissioning linkage.",
         "displayName": "Refinery Asset",
         "icon": {
           "color": "#2D72D2",
@@ -1487,12 +1766,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assetCategory": {
+          "assetName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetCategory",
-            "rid": "ri.RefineryAsset.assetCategory",
+            "displayName": "AssetName",
+            "rid": "ri.RefineryAsset.assetName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RefineryAsset.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1559,36 +1850,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastObservedAt": {
+          "lastObservationAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastObservedAt",
-            "rid": "ri.RefineryAsset.lastObservedAt",
+            "displayName": "LastObservationAt",
+            "rid": "ri.RefineryAsset.lastObservationAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maintenanceRequired": {
+          "observationCount": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "MaintenanceRequired",
-            "rid": "ri.RefineryAsset.maintenanceRequired",
+            "displayName": "ObservationCount",
+            "rid": "ri.RefineryAsset.observationCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationState": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservationState",
-            "rid": "ri.RefineryAsset.observationState",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RefineryAsset.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationalStatus",
+            "rid": "ri.RefineryAsset.operationalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RefineryAsset.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1629,7 +1944,7 @@
     "RefineryUnit": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1638,27 +1953,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "synthesisRuns",
-          "cardinality": "MANY",
-          "displayName": "synthesisRuns",
-          "linkTypeRid": "ri.RefineryUnit.unit-processes-run.SynthesisRun",
-          "objectTypeApiName": "SynthesisRun",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "decommissionPlans",
-          "cardinality": "MANY",
-          "displayName": "decommissionPlans",
-          "linkTypeRid": "ri.RefineryUnit.unit-scheduled-for-decommission.DecommissionPlan",
+          "apiName": "decommissionPlan",
+          "cardinality": "ONE",
+          "displayName": "decommissionPlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DecommissionPlan.decommission-plan-covers-refinery-unit.RefineryUnit",
           "objectTypeApiName": "DecommissionPlan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "refineryAssets",
-          "cardinality": "MANY",
-          "displayName": "refineryAssets",
-          "linkTypeRid": "ri.RefineryUnit.unit-contains-asset.RefineryAsset",
+          "apiName": "refineryAsset",
+          "cardinality": "ONE",
+          "displayName": "refineryAsset",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RefineryAsset.refinery-asset-contains-refinery-unit.RefineryUnit",
           "objectTypeApiName": "RefineryAsset",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "carbonBalances",
+          "cardinality": "MANY",
+          "displayName": "carbonBalances",
+          "linkTypeRid": "ri.RefineryUnit.refinery-unit-hosts-carbon-balance.CarbonBalance",
+          "objectTypeApiName": "CarbonBalance",
           "status": "ACTIVE"
         }
       ],
@@ -1666,7 +1983,7 @@
         "aliases": [],
         "apiName": "RefineryUnit",
         "datasources": [],
-        "description": "A physical distillation, cracking, reforming, or hydrotreating unit within the Kamado furnace apparatus.",
+        "description": "Process unit within a refinery (distillation, cracking, reforming, hydrotreating) with pathway-specific emission profiles.",
         "displayName": "Refinery Unit",
         "icon": {
           "color": "#2D72D2",
@@ -1676,12 +1993,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "commissionDate": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RefineryUnit.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityTpd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CapacityTpd",
+            "rid": "ri.RefineryUnit.capacityTpd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "commissionedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CommissionDate",
-            "rid": "ri.RefineryUnit.commissionDate",
+            "displayName": "CommissionedAt",
+            "rid": "ri.RefineryUnit.commissionedAt",
             "status": {
               "type": "active"
             },
@@ -1748,48 +2089,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRoboticControlled": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsRoboticControlled",
-            "rid": "ri.RefineryUnit.isRoboticControlled",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RefineryUnit.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationalStatus": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperationalStatus",
-            "rid": "ri.RefineryUnit.operationalStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RefineryUnit.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "processType": {
+          "unitStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProcessType",
-            "rid": "ri.RefineryUnit.processType",
+            "displayName": "UnitStatus",
+            "rid": "ri.RefineryUnit.unitStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitDesignation": {
+          "unitType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "UnitDesignation",
-            "rid": "ri.RefineryUnit.unitDesignation",
+            "displayName": "UnitType",
+            "rid": "ri.RefineryUnit.unitType",
             "status": {
               "type": "active"
             },
@@ -1830,7 +2171,7 @@
     "SynthesisRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1839,28 +2180,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "refineryUnit",
+          "apiName": "carbonBalance",
           "cardinality": "ONE",
-          "displayName": "refineryUnit",
+          "displayName": "carbonBalance",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RefineryUnit.unit-processes-run.SynthesisRun",
-          "objectTypeApiName": "RefineryUnit",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "feedstockProvenances",
-          "cardinality": "MANY",
-          "displayName": "feedstockProvenances",
-          "linkTypeRid": "ri.SynthesisRun.run-consumes-provenance.FeedstockProvenance",
-          "objectTypeApiName": "FeedstockProvenance",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "carbonBalances",
-          "cardinality": "MANY",
-          "displayName": "carbonBalances",
-          "linkTypeRid": "ri.SynthesisRun.run-yields-carbon-balance.CarbonBalance",
+          "linkTypeRid": "ri.CarbonBalance.carbon-balance-for-synthesis-run.SynthesisRun",
           "objectTypeApiName": "CarbonBalance",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "feedstockProvenance",
+          "cardinality": "ONE",
+          "displayName": "feedstockProvenance",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FeedstockProvenance.feedstock-provenance-feeds-synthesis-run.SynthesisRun",
+          "objectTypeApiName": "FeedstockProvenance",
           "status": "ACTIVE"
         }
       ],
@@ -1868,7 +2202,7 @@
         "aliases": [],
         "apiName": "SynthesisRun",
         "datasources": [],
-        "description": "A single closed-loop carbon synthesis event through a refinery unit, tracking feedstock origin and product fate.",
+        "description": "A closed-loop carbon synthesis execution record tracking feedstock input, product output, and emission accounting.",
         "displayName": "Synthesis Run",
         "icon": {
           "color": "#2D72D2",
@@ -1878,24 +2212,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.SynthesisRun.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SynthesisRun.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "d3Compliant": {
+          "completedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "D3Compliant",
-            "rid": "ri.SynthesisRun.d3Compliant",
+            "displayName": "CompletedAt",
+            "rid": "ri.SynthesisRun.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SynthesisRun.createdAt",
             "status": {
               "type": "active"
             },
@@ -1962,12 +2308,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "netCarbonEmissions": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "NetCarbonEmissions",
-            "rid": "ri.SynthesisRun.netCarbonEmissions",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SynthesisRun.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1986,12 +2332,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runTimestamp": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SynthesisRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunStatus",
+            "rid": "ri.SynthesisRun.runStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RunTimestamp",
-            "rid": "ri.SynthesisRun.runTimestamp",
+            "displayName": "StartedAt",
+            "rid": "ri.SynthesisRun.startedAt",
             "status": {
               "type": "active"
             },
@@ -2028,6 +2398,132 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamadoCarbonRefiningGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamadoCarbonRefiningGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kamado-carbon-refining-to-repository-anchor.CarbonBalance",
+          "objectTypeApiName": "CarbonBalance",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamadoCarbonRefiningDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamadoCarbonRefiningDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kamado-carbon-refining-to-canonical-parent.CarbonBalance",
+          "objectTypeApiName": "CarbonBalance",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
@@ -2038,44 +2534,40 @@
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

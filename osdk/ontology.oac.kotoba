@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kamado")
   (:iri-base "https://itonami.cloud/ns/kamado-carbon-refining#")
-
-  (class :kamado-carbon-refining/RefineryUnit
-    (:extends [:kotoba/Resource])
-    (:implements [:kamado-carbon-refining/DomainGovernedArtifact])
-    (:primary-key :kamado-carbon-refining/entityId)
-    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/unitDesignation :kamado-carbon-refining/processType :kamado-carbon-refining/commissionDate :kamado-carbon-refining/operationalStatus :kamado-carbon-refining/isRoboticControlled])
-    (:invariant "isFossilRefused must be true for any FeedstockProvenance linked to a synthesis run targeting D3 compliance.")
-    (:meaning "Enforces that fossil feedstock is refused by construction; only biogenic or captured-CO2 sources are admissible."))
-
-  (class :kamado-carbon-refining/SynthesisRun
-    (:extends [:kotoba/Resource])
-    (:implements [:kamado-carbon-refining/DomainGovernedArtifact])
-    (:primary-key :kamado-carbon-refining/entityId)
-    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/runTimestamp :kamado-carbon-refining/feedstockMassTonnes :kamado-carbon-refining/productMassTonnes :kamado-carbon-refining/netCarbonEmissions :kamado-carbon-refining/d3Compliant])
-    (:invariant "CarbonBalance.netEmissions must be less than or equal to 0.05 tCO2e per tonne of product for d3Compliant to be true.")
-    (:meaning "Guards the D3 carbon threshold for synthesis runs."))
-
-  (class :kamado-carbon-refining/FeedstockProvenance
-    (:extends [:kotoba/Resource])
-    (:implements [:kamado-carbon-refining/DomainGovernedArtifact])
-    (:primary-key :kamado-carbon-refining/entityId)
-    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/sourceType :kamado-carbon-refining/harvestRegion :kamado-carbon-refining/acquisitionDate :kamado-carbon-refining/isFossilRefused])
-    (:invariant "A DecommissionPlan with roboticDecommissionEnabled true requires transitionBridgeActive to also be true.")
-    (:meaning "Ensures the transition bridge state machine is engaged before a refinery unit enters decommissioning."))
-
-  (class :kamado-carbon-refining/DecommissionPlan
-    (:extends [:kotoba/Resource])
-    (:implements [:kamado-carbon-refining/DomainGovernedArtifact])
-    (:primary-key :kamado-carbon-refining/entityId)
-    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/plannedStartDate :kamado-carbon-refining/plannedCompletionDate :kamado-carbon-refining/roboticDecommissionEnabled :kamado-carbon-refining/transitionBridgeActive])
-    (:invariant "lastObservedAt must be monotonically non-decreasing for any given RefineryAsset entityId.")
-    (:meaning "Prevents regression of asset observation state."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kamado-carbon-refining/CarbonBalance
     (:extends [:kotoba/Resource])
-    (:implements [:kamado-carbon-refining/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kamado-carbon-refining/entityId)
-    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/originEmissions :kamado-carbon-refining/processEmissions :kamado-carbon-refining/fateEmissions :kamado-carbon-refining/netEmissions :kamado-carbon-refining/computedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Computed carbon accounting record for a synthesis run, decomposing emissions into origin, process, and fate components."))
+    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/originEmissions :kamado-carbon-refining/processEmissions :kamado-carbon-refining/fateEmissions :kamado-carbon-refining/netEmissions :kamado-carbon-refining/d3Compliant :kamado-carbon-refining/computedAt])
+    (:invariant "netEmissions == originEmissions + processEmissions + fateEmissions")
+    (:meaning "Enforces that net emissions equal the sum of origin, process, and fate components."))
+
+  (class :kamado-carbon-refining/DecommissionPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kamado-carbon-refining/entityId)
+    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/planStatus :kamado-carbon-refining/authorizedBy :kamado-carbon-refining/roboticMilestones :kamado-carbon-refining/fossilRefusalFlag])
+    (:invariant "fossilRefusalFlag must be true before any synthesis run targeting fossil-origin feedstock can proceed")
+    (:meaning "Guards decommission plans against fossil feedstock admission."))
+
+  (class :kamado-carbon-refining/FeedstockProvenance
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kamado-carbon-refining/entityId)
+    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/sourceType :kamado-carbon-refining/geologicalAgeMa :kamado-carbon-refining/carbonContent :kamado-carbon-refining/ingestedAt])
+    (:invariant "planStatus must transition through DRAFT -> AUTHORIZED -> IN_PROGRESS -> COMPLETE")
+    (:meaning "Ensures decommission plans require explicit authorization before execution."))
 
   (class :kamado-carbon-refining/RefineryAsset
     (:extends [:kotoba/Resource])
-    (:implements [:kamado-carbon-refining/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kamado-carbon-refining/entityId)
-    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/assetCategory :kamado-carbon-refining/observationState :kamado-carbon-refining/lastObservedAt :kamado-carbon-refining/maintenanceRequired])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An observable asset within the Kamado refinery, tracked via the asset observation state machine."))
+    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/assetName :kamado-carbon-refining/operationalStatus :kamado-carbon-refining/lastObservationAt :kamado-carbon-refining/observationCount])
+    (:invariant "runStatus must transition through INITIATED -> RUNNING -> COMPLETED or ABORTED")
+    (:meaning "Enforces valid state transitions for synthesis run execution."))
 
-  (relation :kamado-carbon-refining/unitProcessesRun
-    (:from :kamado-carbon-refining/RefineryUnit)
+  (class :kamado-carbon-refining/RefineryUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kamado-carbon-refining/entityId)
+    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/unitType :kamado-carbon-refining/capacityTpd :kamado-carbon-refining/unitStatus :kamado-carbon-refining/commissionedAt])
+    (:invariant "Every synthesis run must have at least one linked feedstockProvenance with sourceType in {biogenic, recycled}")
+    (:meaning "Binds feedstock provenance to synthesis runs to prevent fossil-origin substitution."))
+
+  (class :kamado-carbon-refining/SynthesisRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kamado-carbon-refining/entityId)
+    (:required [:kamado-carbon-refining/entityId :kamado-carbon-refining/runStatus :kamado-carbon-refining/feedstockMassTonnes :kamado-carbon-refining/productMassTonnes :kamado-carbon-refining/startedAt :kamado-carbon-refining/completedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A closed-loop carbon synthesis execution record tracking feedstock input, product output, and emission accounting."))
+
+  (relation :kamado-carbon-refining/carbonBalanceForSynthesisRun
+    (:from :kamado-carbon-refining/CarbonBalance)
     (:to :kamado-carbon-refining/SynthesisRun)
     (:foreign-key :kamado-carbon-refining/entityId))
 
-  (relation :kamado-carbon-refining/runConsumesProvenance
-    (:from :kamado-carbon-refining/SynthesisRun)
-    (:to :kamado-carbon-refining/FeedstockProvenance)
+  (relation :kamado-carbon-refining/decommissionPlanCoversRefineryUnit
+    (:from :kamado-carbon-refining/DecommissionPlan)
+    (:to :kamado-carbon-refining/RefineryUnit)
     (:foreign-key :kamado-carbon-refining/entityId))
 
-  (relation :kamado-carbon-refining/runYieldsCarbonBalance
-    (:from :kamado-carbon-refining/SynthesisRun)
+  (relation :kamado-carbon-refining/feedstockProvenanceFeedsSynthesisRun
+    (:from :kamado-carbon-refining/FeedstockProvenance)
+    (:to :kamado-carbon-refining/SynthesisRun)
+    (:foreign-key :kamado-carbon-refining/entityId))
+
+  (relation :kamado-carbon-refining/refineryAssetContainsRefineryUnit
+    (:from :kamado-carbon-refining/RefineryAsset)
+    (:to :kamado-carbon-refining/RefineryUnit)
+    (:foreign-key :kamado-carbon-refining/entityId))
+
+  (relation :kamado-carbon-refining/refineryUnitHostsCarbonBalance
+    (:from :kamado-carbon-refining/RefineryUnit)
     (:to :kamado-carbon-refining/CarbonBalance)
     (:foreign-key :kamado-carbon-refining/entityId))
 
-  (relation :kamado-carbon-refining/unitScheduledForDecommission
-    (:from :kamado-carbon-refining/RefineryUnit)
-    (:to :kamado-carbon-refining/DecommissionPlan)
-    (:foreign-key :kamado-carbon-refining/entityId))
+  (cross-relation :kamado-carbon-refining/kamadoCarbonRefiningToRepositoryAnchor
+    (:from :kamado-carbon-refining/CarbonBalance)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kamado-carbon-refining/repositoryAnchorId))
 
-  (relation :kamado-carbon-refining/unitContainsAsset
-    (:from :kamado-carbon-refining/RefineryUnit)
-    (:to :kamado-carbon-refining/RefineryAsset)
-    (:foreign-key :kamado-carbon-refining/entityId))
-
-  (action :kamado-carbon-refining/initiate-synthesis-run
-    (:target :kamado-carbon-refining/SynthesisRun)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Create a new synthesis run record and bind it to a refinery unit and feedstock provenance."))
-
-  (action :kamado-carbon-refining/compute-carbon-balance
-    (:target :kamado-carbon-refining/CarbonBalance)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Calculate origin, process, and fate emissions for a synthesis run and produce a carbon balance record."))
+  (cross-relation :kamado-carbon-refining/kamadoCarbonRefiningToCanonicalParent
+    (:from :kamado-carbon-refining/CarbonBalance)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kamado-carbon-refining/canonicalTargetId))
 
   (action :kamado-carbon-refining/authorize-decommission
     (:target :kamado-carbon-refining/DecommissionPlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create and activate a decommission plan for a refinery unit, optionally enabling robotic decommissioning."))
+    (:meaning "Sets the decommission plan status to AUTHORIZED and records the authorizing governance actor."))
+
+  (action :kamado-carbon-refining/compute-carbon-balance
+    (:target :kamado-carbon-refining/CarbonBalance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates net tCO₂e from origin, process, and fate components and evaluates D3 compliance."))
+
+  (action :kamado-carbon-refining/flag-fossil-refusal
+    (:target :kamado-carbon-refining/DecommissionPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a formal fossil feedstock refusal flag on the decommission plan."))
+
+  (action :kamado-carbon-refining/initiate-synthesis-run
+    (:target :kamado-carbon-refining/SynthesisRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new synthesis run in INITIATED state with feedstock mass and product mass parameters."))
 
   (action :kamado-carbon-refining/record-asset-observation
     (:target :kamado-carbon-refining/RefineryAsset)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Log a new observation against a refinery asset and advance the asset observation state machine."))
-
-  (action :kamado-carbon-refining/flag-fossil-refusal
-    (:target :kamado-carbon-refining/FeedstockProvenance)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark a feedstock provenance record as refused fossil material, enforcing the closed-loop constraint."))
+    (:meaning "Appends a timestamped observation to the refinery asset and increments the observation count."))
 
 )
