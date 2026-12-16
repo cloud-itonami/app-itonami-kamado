@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SynthesisRun } from './SynthesisRun.js';
 import type { DecommissionPlan } from './DecommissionPlan.js';
 import type { RefineryAsset } from './RefineryAsset.js';
+import type { CarbonBalance } from './CarbonBalance.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +19,46 @@ import type {
 
 export namespace RefineryUnit {
   export type PropertyKeys =
-    | 'commissionDate'
+    | 'canonicalTargetId'
+    | 'capacityTpd'
+    | 'commissionedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRoboticControlled'
-    | 'operationalStatus'
-    | 'processType'
-    | 'unitDesignation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'unitStatus'
+    | 'unitType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly decommissionPlans: DecommissionPlan.ObjectSet;
-    readonly refineryAssets: RefineryAsset.ObjectSet;
-    readonly synthesisRuns: SynthesisRun.ObjectSet;
+    readonly carbonBalances: CarbonBalance.ObjectSet;
+    readonly decommissionPlan: $SingleLinkAccessor<DecommissionPlan>;
+    readonly refineryAsset: $SingleLinkAccessor<RefineryAsset>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityTpd'
+     */
+    readonly capacityTpd: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommissionedAt'
+     */
+    readonly commissionedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +92,27 @@ export namespace RefineryUnit {
     /**
      *   property status: active
      *
-     *   display name: 'IsRoboticControlled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRoboticControlled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessType'
+     *   display name: 'UnitStatus'
      */
-    readonly processType: $PropType['string'] | undefined;
+    readonly unitStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitDesignation'
+     *   display name: 'UnitType'
      */
-    readonly unitDesignation: $PropType['string'] | undefined;
+    readonly unitType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +155,7 @@ export interface RefineryUnit extends $ObjectTypeDefinition {
     strictProps: RefineryUnit.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RefineryUnit';
-    description: 'A physical distillation, cracking, reforming, or hydrotreating unit within the Kamado furnace apparatus.';
+    description: 'Process unit within a refinery (distillation, cracking, reforming, hydrotreating) with pathway-specific emission profiles.';
     displayName: 'Refinery Unit';
     icon: {
       type: 'blueprint';
@@ -150,15 +164,15 @@ export interface RefineryUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decommissionPlans: $ObjectMetadata.Link<DecommissionPlan, true>;
-      refineryAssets: $ObjectMetadata.Link<RefineryAsset, true>;
-      synthesisRuns: $ObjectMetadata.Link<SynthesisRun, true>;
+      carbonBalances: $ObjectMetadata.Link<CarbonBalance, true>;
+      decommissionPlan: $ObjectMetadata.Link<DecommissionPlan, false>;
+      refineryAsset: $ObjectMetadata.Link<RefineryAsset, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +181,21 @@ export interface RefineryUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionDate'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityTpd'
+       */
+      capacityTpd: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommissionedAt'
+       */
+      commissionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +229,27 @@ export interface RefineryUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRoboticControlled'
+       *   display name: 'OntologyVerificationState'
        */
-      isRoboticControlled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessType'
+       *   display name: 'UnitStatus'
        */
-      processType: $PropertyDef<'string', 'nullable', 'single'>;
+      unitStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitDesignation'
+       *   display name: 'UnitType'
        */
-      unitDesignation: $PropertyDef<'string', 'nullable', 'single'>;
+      unitType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

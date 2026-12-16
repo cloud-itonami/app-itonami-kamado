@@ -17,29 +17,38 @@ import type {
 
 export namespace FeedstockProvenance {
   export type PropertyKeys =
-    | 'acquisitionDate'
+    | 'canonicalTargetId'
+    | 'carbonContent'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'geologicalAgeMa'
     | 'governanceStatus'
-    | 'harvestRegion'
-    | 'isFossilRefused'
+    | 'ingestedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly synthesisRun: $SingleLinkAccessor<SynthesisRun>;
+    readonly synthesisRuns: SynthesisRun.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcquisitionDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly acquisitionDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CarbonContent'
+     */
+    readonly carbonContent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +76,33 @@ export namespace FeedstockProvenance {
     /**
      *   property status: active
      *
+     *   display name: 'GeologicalAgeMa'
+     */
+    readonly geologicalAgeMa: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HarvestRegion'
+     *   display name: 'IngestedAt'
      */
-    readonly harvestRegion: $PropType['string'] | undefined;
+    readonly ingestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFossilRefused'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFossilRefused: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface FeedstockProvenance extends $ObjectTypeDefinition {
     strictProps: FeedstockProvenance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FeedstockProvenance';
-    description: 'Origin record for a carbon feedstock, distinguishing biogenic from geological (fossil) sources.';
+    description: 'Origin and geological-storage history of a carbon feedstock, establishing whether it is biogenic or fossil-derived.';
     displayName: 'Feedstock Provenance';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface FeedstockProvenance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      synthesisRun: $ObjectMetadata.Link<SynthesisRun, false>;
+      synthesisRuns: $ObjectMetadata.Link<SynthesisRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,15 @@ export interface FeedstockProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcquisitionDate'
+       *   display name: 'CanonicalTargetId'
        */
-      acquisitionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CarbonContent'
+       */
+      carbonContent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +211,33 @@ export interface FeedstockProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeologicalAgeMa'
+       */
+      geologicalAgeMa: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HarvestRegion'
+       *   display name: 'IngestedAt'
        */
-      harvestRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFossilRefused'
+       *   display name: 'OntologyVerificationState'
        */
-      isFossilRefused: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

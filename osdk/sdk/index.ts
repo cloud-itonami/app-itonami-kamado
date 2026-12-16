@@ -14,6 +14,8 @@ export {
   CarbonBalance,
   DecommissionPlan,
   FeedstockProvenance,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   RefineryAsset,
   RefineryUnit,
   SynthesisRun,

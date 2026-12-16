@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateSynthesisRun {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    d3Compliant: {
-      displayName: 'D3Compliant';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,11 +59,11 @@ export namespace initiateSynthesisRun {
       nullable: false;
       type: 'string';
     };
-    netCarbonEmissions: {
-      displayName: 'NetCarbonEmissions';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     productMassTonnes: {
       displayName: 'ProductMassTonnes';
@@ -65,10 +71,22 @@ export namespace initiateSynthesisRun {
       nullable: false;
       type: 'double';
     };
-    runTimestamp: {
-      displayName: 'RunTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runStatus: {
+      displayName: 'RunStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     updatedAt: {
@@ -86,12 +104,14 @@ export namespace initiateSynthesisRun {
   };
 
   /**
-   * Create a new synthesis run record and bind it to a refinery unit and feedstock provenance.
+   * Creates a new synthesis run in INITIATED state with feedstock mass and product mass parameters.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly d3Compliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +123,15 @@ export namespace initiateSynthesisRun {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly netCarbonEmissions?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly productMassTonnes: ActionParam.PrimitiveType<'double'>;
 
-    readonly runTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace initiateSynthesisRun {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new synthesis run record and bind it to a refinery unit and feedstock provenance.
+     * Creates a new synthesis run in INITIATED state with feedstock mass and product mass parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateSynthesisRun.Params,
@@ -132,29 +156,32 @@ export namespace initiateSynthesisRun {
 }
 
 /**
- * Create a new synthesis run record and bind it to a refinery unit and feedstock provenance.
+ * Creates a new synthesis run in INITIATED state with feedstock mass and product mass parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} [d3Compliant]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"double">} feedstockMassTonnes
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [netCarbonEmissions]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} productMassTonnes
- * @param {ActionParam.PrimitiveType<"timestamp">} runTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} runStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateSynthesisRun extends ActionDefinition<initiateSynthesisRun.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateSynthesisRun';
-    description: 'Create a new synthesis run record and bind it to a refinery unit and feedstock provenance.';
+    description: 'Creates a new synthesis run in INITIATED state with feedstock mass and product mass parameters.';
     displayName: 'Initiate Synthesis Run';
     modifiedEntities: {
       SynthesisRun: {

@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagFossilRefusal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acquisitionDate: {
-      displayName: 'AcquisitionDate';
+    authorizedBy: {
+      displayName: 'AuthorizedBy';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,29 +47,41 @@ export namespace flagFossilRefusal {
       nullable: false;
       type: 'string';
     };
+    fossilRefusalFlag: {
+      displayName: 'FossilRefusalFlag';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    harvestRegion: {
-      displayName: 'HarvestRegion';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isFossilRefused: {
-      displayName: 'IsFossilRefused';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    sourceType: {
-      displayName: 'SourceType';
+    planStatus: {
+      displayName: 'PlanStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    roboticMilestones: {
+      displayName: 'RoboticMilestones';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,12 @@ export namespace flagFossilRefusal {
   };
 
   /**
-   * Mark a feedstock provenance record as refused fossil material, enforcing the closed-loop constraint.
+   * Records a formal fossil feedstock refusal flag on the decommission plan.
    */
   export interface Params {
-    readonly acquisitionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly authorizedBy: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,13 +113,17 @@ export namespace flagFossilRefusal {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fossilRefusalFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly harvestRegion: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isFossilRefused?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly planStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly roboticMilestones: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace flagFossilRefusal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a feedstock provenance record as refused fossil material, enforcing the closed-loop constraint.
+     * Records a formal fossil feedstock refusal flag on the decommission plan.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagFossilRefusal.Params,
@@ -124,31 +148,34 @@ export namespace flagFossilRefusal {
 }
 
 /**
- * Mark a feedstock provenance record as refused fossil material, enforcing the closed-loop constraint.
+ * Records a formal fossil feedstock refusal flag on the decommission plan.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} acquisitionDate
+ * @param {ActionParam.PrimitiveType<"string">} authorizedBy
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"boolean">} [fossilRefusalFlag]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} harvestRegion
- * @param {ActionParam.PrimitiveType<"boolean">} [isFossilRefused]
- * @param {ActionParam.PrimitiveType<"string">} sourceType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} planStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} roboticMilestones
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagFossilRefusal extends ActionDefinition<flagFossilRefusal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagFossilRefusal';
-    description: 'Mark a feedstock provenance record as refused fossil material, enforcing the closed-loop constraint.';
+    description: 'Records a formal fossil feedstock refusal flag on the decommission plan.';
     displayName: 'Flag Fossil Refusal';
     modifiedEntities: {
-      FeedstockProvenance: {
+      DecommissionPlan: {
         created: true;
         modified: false;
       };

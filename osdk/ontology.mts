@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,154 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kamado under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objRefineryUnit = defineObject({
-  apiName: "RefineryUnit",
-  displayName: "Refinery Unit",
-  pluralDisplayName: "Refinery Units",
-  description: "A physical distillation, cracking, reforming, or hydrotreating unit within the Kamado furnace apparatus.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    unitDesignation: str(),
-    processType: str(),
-    commissionDate: ts(),
-    operationalStatus: str(),
-    isRoboticControlled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSynthesisRun = defineObject({
-  apiName: "SynthesisRun",
-  displayName: "Synthesis Run",
-  pluralDisplayName: "Synthesis Runs",
-  description: "A single closed-loop carbon synthesis event through a refinery unit, tracking feedstock origin and product fate.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    runTimestamp: ts(),
-    feedstockMassTonnes: dbl(),
-    productMassTonnes: dbl(),
-    netCarbonEmissions: dbl(),
-    d3Compliant: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFeedstockProvenance = defineObject({
-  apiName: "FeedstockProvenance",
-  displayName: "Feedstock Provenance",
-  pluralDisplayName: "Feedstock Provenances",
-  description: "Origin record for a carbon feedstock, distinguishing biogenic from geological (fossil) sources.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceType: str(),
-    harvestRegion: str(),
-    acquisitionDate: ts(),
-    isFossilRefused: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDecommissionPlan = defineObject({
-  apiName: "DecommissionPlan",
-  displayName: "Decommission Plan",
-  pluralDisplayName: "Decommission Plans",
-  description: "A structured plan for retiring a fossil refinery unit, including robotic decommissioning and transition scheduling.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    plannedStartDate: ts(),
-    plannedCompletionDate: ts(),
-    roboticDecommissionEnabled: bool(),
-    transitionBridgeActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objCarbonBalance = defineObject({
   apiName: "CarbonBalance",
   displayName: "Carbon Balance",
   pluralDisplayName: "Carbon Balances",
-  description: "Computed carbon accounting record for a synthesis run, decomposing emissions into origin, process, and fate components.",
+  description: "Net tCO₂e accounting record per tonne of product, decomposing origin, process, and fate emissions into a D3-compliant total.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -188,11 +138,67 @@ export const objCarbonBalance = defineObject({
     processEmissions: dbl(),
     fateEmissions: dbl(),
     netEmissions: dbl(),
+    d3Compliant: bool(),
     computedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDecommissionPlan = defineObject({
+  apiName: "DecommissionPlan",
+  displayName: "Decommission Plan",
+  pluralDisplayName: "Decommission Plans",
+  description: "Governed plan for retiring a fossil refinery unit, tracking authorization gates and robotic decommissioning milestones.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    planStatus: str(),
+    authorizedBy: str(),
+    roboticMilestones: int(),
+    fossilRefusalFlag: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFeedstockProvenance = defineObject({
+  apiName: "FeedstockProvenance",
+  displayName: "Feedstock Provenance",
+  pluralDisplayName: "Feedstock Provenances",
+  description: "Origin and geological-storage history of a carbon feedstock, establishing whether it is biogenic or fossil-derived.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sourceType: str(),
+    geologicalAgeMa: int(),
+    carbonContent: dbl(),
+    ingestedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,29 +208,85 @@ export const objRefineryAsset = defineObject({
   apiName: "RefineryAsset",
   displayName: "Refinery Asset",
   pluralDisplayName: "Refinery Assets",
-  description: "An observable asset within the Kamado refinery, tracked via the asset observation state machine.",
+  description: "Physical refinery asset record tracking observation state, operational status, and decommissioning linkage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    assetCategory: str(),
-    observationState: str(),
-    lastObservedAt: ts(),
-    maintenanceRequired: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    assetName: str(),
+    operationalStatus: str(),
+    lastObservationAt: ts(),
+    observationCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkUnitProcessesRun = defineLink({
-  apiName: "unitProcessesRun",
+export const objRefineryUnit = defineObject({
+  apiName: "RefineryUnit",
+  displayName: "Refinery Unit",
+  pluralDisplayName: "Refinery Units",
+  description: "Process unit within a refinery (distillation, cracking, reforming, hydrotreating) with pathway-specific emission profiles.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    unitType: str(),
+    capacityTpd: dbl(),
+    unitStatus: str(),
+    commissionedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSynthesisRun = defineObject({
+  apiName: "SynthesisRun",
+  displayName: "Synthesis Run",
+  pluralDisplayName: "Synthesis Runs",
+  description: "A closed-loop carbon synthesis execution record tracking feedstock input, product output, and emission accounting.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    runStatus: str(),
+    feedstockMassTonnes: dbl(),
+    productMassTonnes: dbl(),
+    startedAt: ts(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkCarbonBalanceForSynthesisRun = defineLink({
+  apiName: "carbonBalanceForSynthesisRun",
   one: {
-    object: objRefineryUnit,
+    object: objCarbonBalance,
     metadata: {
       apiName: "synthesisRuns",
       displayName: "synthesisRuns",
@@ -235,42 +297,88 @@ export const linkUnitProcessesRun = defineLink({
   toMany: {
     object: objSynthesisRun,
     metadata: {
-      apiName: "refineryUnit",
-      displayName: "refineryUnit",
-      pluralDisplayName: "refineryUnit",
+      apiName: "carbonBalance",
+      displayName: "carbonBalance",
+      pluralDisplayName: "carbonBalance",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRunConsumesProvenance = defineLink({
-  apiName: "runConsumesProvenance",
+export const linkDecommissionPlanCoversRefineryUnit = defineLink({
+  apiName: "decommissionPlanCoversRefineryUnit",
   one: {
-    object: objSynthesisRun,
+    object: objDecommissionPlan,
     metadata: {
-      apiName: "feedstockProvenances",
-      displayName: "feedstockProvenances",
-      pluralDisplayName: "feedstockProvenances",
+      apiName: "refineryUnits",
+      displayName: "refineryUnits",
+      pluralDisplayName: "refineryUnits",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFeedstockProvenance,
+    object: objRefineryUnit,
     metadata: {
-      apiName: "synthesisRun",
-      displayName: "synthesisRun",
-      pluralDisplayName: "synthesisRun",
+      apiName: "decommissionPlan",
+      displayName: "decommissionPlan",
+      pluralDisplayName: "decommissionPlan",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRunYieldsCarbonBalance = defineLink({
-  apiName: "runYieldsCarbonBalance",
+export const linkFeedstockProvenanceFeedsSynthesisRun = defineLink({
+  apiName: "feedstockProvenanceFeedsSynthesisRun",
   one: {
+    object: objFeedstockProvenance,
+    metadata: {
+      apiName: "synthesisRuns",
+      displayName: "synthesisRuns",
+      pluralDisplayName: "synthesisRuns",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objSynthesisRun,
+    metadata: {
+      apiName: "feedstockProvenance",
+      displayName: "feedstockProvenance",
+      pluralDisplayName: "feedstockProvenance",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRefineryAssetContainsRefineryUnit = defineLink({
+  apiName: "refineryAssetContainsRefineryUnit",
+  one: {
+    object: objRefineryAsset,
+    metadata: {
+      apiName: "refineryUnits",
+      displayName: "refineryUnits",
+      pluralDisplayName: "refineryUnits",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRefineryUnit,
+    metadata: {
+      apiName: "refineryAsset",
+      displayName: "refineryAsset",
+      pluralDisplayName: "refineryAsset",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRefineryUnitHostsCarbonBalance = defineLink({
+  apiName: "refineryUnitHostsCarbonBalance",
+  one: {
+    object: objRefineryUnit,
     metadata: {
       apiName: "carbonBalances",
       displayName: "carbonBalances",
@@ -281,29 +389,6 @@ export const linkRunYieldsCarbonBalance = defineLink({
   toMany: {
     object: objCarbonBalance,
     metadata: {
-      apiName: "synthesisRun",
-      displayName: "synthesisRun",
-      pluralDisplayName: "synthesisRun",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkUnitScheduledForDecommission = defineLink({
-  apiName: "unitScheduledForDecommission",
-  one: {
-    object: objRefineryUnit,
-    metadata: {
-      apiName: "decommissionPlans",
-      displayName: "decommissionPlans",
-      pluralDisplayName: "decommissionPlans",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objDecommissionPlan,
-    metadata: {
       apiName: "refineryUnit",
       displayName: "refineryUnit",
       pluralDisplayName: "refineryUnit",
@@ -313,40 +398,63 @@ export const linkUnitScheduledForDecommission = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkUnitContainsAsset = defineLink({
-  apiName: "unitContainsAsset",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kamadoCarbonRefiningToRepositoryAnchor",
   one: {
-    object: objRefineryUnit,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "refineryAssets",
-      displayName: "refineryAssets",
-      pluralDisplayName: "refineryAssets",
+      apiName: "kamadoCarbonRefiningGovernedRecords",
+      displayName: "kamadoCarbonRefiningGovernedRecords",
+      pluralDisplayName: "kamadoCarbonRefiningGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRefineryAsset,
+    object: objCarbonBalance,
     metadata: {
-      apiName: "refineryUnit",
-      displayName: "refineryUnit",
-      pluralDisplayName: "refineryUnit",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionInitiateSynthesisRun = defineCreateObjectAction({
-  objectType: objSynthesisRun,
-  apiName: "initiate-synthesis-run",
-  displayName: "Initiate Synthesis Run",
-  description: "Create a new synthesis run record and bind it to a refinery unit and feedstock provenance.",
+export const linkToCanonicalParent = defineLink({
+  apiName: "kamadoCarbonRefiningToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kamadoCarbonRefiningDomainItems",
+      displayName: "kamadoCarbonRefiningDomainItems",
+      pluralDisplayName: "kamadoCarbonRefiningDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCarbonBalance,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionAuthorizeDecommission = defineCreateObjectAction({
+  objectType: objDecommissionPlan,
+  apiName: "authorize-decommission",
+  displayName: "Authorize Decommission",
+  description: "Sets the decommission plan status to AUTHORIZED and records the authorizing governance actor.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    runTimestamp: reqTs(),
-    feedstockMassTonnes: reqDbl(),
-    productMassTonnes: reqDbl(),
+    planStatus: reqStr(),
+    authorizedBy: reqStr(),
+    roboticMilestones: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,7 +467,7 @@ export const actionComputeCarbonBalance = defineCreateObjectAction({
   objectType: objCarbonBalance,
   apiName: "compute-carbon-balance",
   displayName: "Compute Carbon Balance",
-  description: "Calculate origin, process, and fate emissions for a synthesis run and produce a carbon balance record.",
+  description: "Recalculates net tCO₂e from origin, process, and fate components and evaluates D3 compliance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -374,17 +482,36 @@ export const actionComputeCarbonBalance = defineCreateObjectAction({
   },
 });
 
-export const actionAuthorizeDecommission = defineCreateObjectAction({
+export const actionFlagFossilRefusal = defineCreateObjectAction({
   objectType: objDecommissionPlan,
-  apiName: "authorize-decommission",
-  displayName: "Authorize Decommission",
-  description: "Create and activate a decommission plan for a refinery unit, optionally enabling robotic decommissioning.",
+  apiName: "flag-fossil-refusal",
+  displayName: "Flag Fossil Refusal",
+  description: "Records a formal fossil feedstock refusal flag on the decommission plan.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    plannedStartDate: reqTs(),
-    plannedCompletionDate: reqTs(),
-    roboticDecommissionEnabled: reqBool(),
+    planStatus: reqStr(),
+    authorizedBy: reqStr(),
+    roboticMilestones: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionInitiateSynthesisRun = defineCreateObjectAction({
+  objectType: objSynthesisRun,
+  apiName: "initiate-synthesis-run",
+  displayName: "Initiate Synthesis Run",
+  description: "Creates a new synthesis run in INITIATED state with feedstock mass and product mass parameters.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    runStatus: reqStr(),
+    feedstockMassTonnes: reqDbl(),
+    productMassTonnes: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,32 +524,13 @@ export const actionRecordAssetObservation = defineCreateObjectAction({
   objectType: objRefineryAsset,
   apiName: "record-asset-observation",
   displayName: "Record Asset Observation",
-  description: "Log a new observation against a refinery asset and advance the asset observation state machine.",
+  description: "Appends a timestamped observation to the refinery asset and increments the observation count.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    assetCategory: reqStr(),
-    observationState: reqStr(),
-    lastObservedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFlagFossilRefusal = defineCreateObjectAction({
-  objectType: objFeedstockProvenance,
-  apiName: "flag-fossil-refusal",
-  displayName: "Flag Fossil Refusal",
-  description: "Mark a feedstock provenance record as refused fossil material, enforcing the closed-loop constraint.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sourceType: reqStr(),
-    harvestRegion: reqStr(),
-    acquisitionDate: reqTs(),
+    assetName: reqStr(),
+    operationalStatus: reqStr(),
+    lastObservationAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

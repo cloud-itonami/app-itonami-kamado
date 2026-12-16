@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace authorizeDecommission {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    authorizedBy: {
+      displayName: 'AuthorizedBy';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,35 +47,41 @@ export namespace authorizeDecommission {
       nullable: false;
       type: 'string';
     };
+    fossilRefusalFlag: {
+      displayName: 'FossilRefusalFlag';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    plannedCompletionDate: {
-      displayName: 'PlannedCompletionDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    plannedStartDate: {
-      displayName: 'PlannedStartDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    roboticDecommissionEnabled: {
-      displayName: 'RoboticDecommissionEnabled';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    transitionBridgeActive: {
-      displayName: 'TransitionBridgeActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    planStatus: {
+      displayName: 'PlanStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    roboticMilestones: {
+      displayName: 'RoboticMilestones';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,13 @@ export namespace authorizeDecommission {
   };
 
   /**
-   * Create and activate a decommission plan for a refinery unit, optionally enabling robotic decommissioning.
+   * Sets the decommission plan status to AUTHORIZED and records the authorizing governance actor.
    */
   export interface Params {
+    readonly authorizedBy: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +113,17 @@ export namespace authorizeDecommission {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fossilRefusalFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly plannedCompletionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly plannedStartDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly planStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly roboticDecommissionEnabled: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transitionBridgeActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly roboticMilestones: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace authorizeDecommission {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create and activate a decommission plan for a refinery unit, optionally enabling robotic decommissioning.
+     * Sets the decommission plan status to AUTHORIZED and records the authorizing governance actor.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: authorizeDecommission.Params,
@@ -124,28 +148,31 @@ export namespace authorizeDecommission {
 }
 
 /**
- * Create and activate a decommission plan for a refinery unit, optionally enabling robotic decommissioning.
+ * Sets the decommission plan status to AUTHORIZED and records the authorizing governance actor.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} authorizedBy
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"boolean">} [fossilRefusalFlag]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} plannedCompletionDate
- * @param {ActionParam.PrimitiveType<"timestamp">} plannedStartDate
- * @param {ActionParam.PrimitiveType<"boolean">} roboticDecommissionEnabled
- * @param {ActionParam.PrimitiveType<"boolean">} [transitionBridgeActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} planStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} roboticMilestones
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface authorizeDecommission extends ActionDefinition<authorizeDecommission.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'authorizeDecommission';
-    description: 'Create and activate a decommission plan for a refinery unit, optionally enabling robotic decommissioning.';
+    description: 'Sets the decommission plan status to AUTHORIZED and records the authorizing governance actor.';
     displayName: 'Authorize Decommission';
     modifiedEntities: {
       DecommissionPlan: {

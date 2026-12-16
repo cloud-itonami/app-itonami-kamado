@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RefineryUnit } from './RefineryUnit.js';
-import type { FeedstockProvenance } from './FeedstockProvenance.js';
 import type { CarbonBalance } from './CarbonBalance.js';
+import type { FeedstockProvenance } from './FeedstockProvenance.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,38 +18,46 @@ import type {
 
 export namespace SynthesisRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
-    | 'd3Compliant'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'feedstockMassTonnes'
     | 'governanceStatus'
-    | 'netCarbonEmissions'
+    | 'ontologyVerificationState'
     | 'productMassTonnes'
-    | 'runTimestamp'
+    | 'repositoryAnchorId'
+    | 'runStatus'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly carbonBalances: CarbonBalance.ObjectSet;
-    readonly feedstockProvenances: FeedstockProvenance.ObjectSet;
-    readonly refineryUnit: $SingleLinkAccessor<RefineryUnit>;
+    readonly carbonBalance: $SingleLinkAccessor<CarbonBalance>;
+    readonly feedstockProvenance: $SingleLinkAccessor<FeedstockProvenance>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'D3Compliant'
+     *   display name: 'CompletedAt'
      */
-    readonly d3Compliant: $PropType['boolean'] | undefined;
+    readonly completedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +91,9 @@ export namespace SynthesisRun {
     /**
      *   property status: active
      *
-     *   display name: 'NetCarbonEmissions'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly netCarbonEmissions: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +103,21 @@ export namespace SynthesisRun {
     /**
      *   property status: active
      *
-     *   display name: 'RunTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunStatus'
+     */
+    readonly runStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +160,7 @@ export interface SynthesisRun extends $ObjectTypeDefinition {
     strictProps: SynthesisRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SynthesisRun';
-    description: 'A single closed-loop carbon synthesis event through a refinery unit, tracking feedstock origin and product fate.';
+    description: 'A closed-loop carbon synthesis execution record tracking feedstock input, product output, and emission accounting.';
     displayName: 'Synthesis Run';
     icon: {
       type: 'blueprint';
@@ -150,15 +169,14 @@ export interface SynthesisRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carbonBalances: $ObjectMetadata.Link<CarbonBalance, true>;
-      feedstockProvenances: $ObjectMetadata.Link<FeedstockProvenance, true>;
-      refineryUnit: $ObjectMetadata.Link<RefineryUnit, false>;
+      carbonBalance: $ObjectMetadata.Link<CarbonBalance, false>;
+      feedstockProvenance: $ObjectMetadata.Link<FeedstockProvenance, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +185,21 @@ export interface SynthesisRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'D3Compliant'
+       *   display name: 'CompletedAt'
        */
-      d3Compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +233,9 @@ export interface SynthesisRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NetCarbonEmissions'
+       *   display name: 'OntologyVerificationState'
        */
-      netCarbonEmissions: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +245,21 @@ export interface SynthesisRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunStatus'
+       */
+      runStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeCarbonBalance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     computedAt: {
       displayName: 'ComputedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace computeCarbonBalance {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    d3Compliant: {
+      displayName: 'D3Compliant';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,6 +71,12 @@ export namespace computeCarbonBalance {
       nullable: true;
       type: 'double';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     originEmissions: {
       displayName: 'OriginEmissions';
       multiplicity: false;
@@ -70,6 +88,12 @@ export namespace computeCarbonBalance {
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,16 @@ export namespace computeCarbonBalance {
   };
 
   /**
-   * Calculate origin, process, and fate emissions for a synthesis run and produce a carbon balance record.
+   * Recalculates net tCO₂e from origin, process, and fate components and evaluates D3 compliance.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly d3Compliant?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +133,13 @@ export namespace computeCarbonBalance {
 
     readonly netEmissions?: ActionParam.PrimitiveType<'double'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly originEmissions: ActionParam.PrimitiveType<'double'>;
 
     readonly processEmissions: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace computeCarbonBalance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Calculate origin, process, and fate emissions for a synthesis run and produce a carbon balance record.
+     * Recalculates net tCO₂e from origin, process, and fate components and evaluates D3 compliance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeCarbonBalance.Params,
@@ -132,29 +164,33 @@ export namespace computeCarbonBalance {
 }
 
 /**
- * Calculate origin, process, and fate emissions for a synthesis run and produce a carbon balance record.
+ * Recalculates net tCO₂e from origin, process, and fate components and evaluates D3 compliance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [d3Compliant]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"double">} fateEmissions
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} [netEmissions]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} originEmissions
  * @param {ActionParam.PrimitiveType<"double">} processEmissions
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeCarbonBalance extends ActionDefinition<computeCarbonBalance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeCarbonBalance';
-    description: 'Calculate origin, process, and fate emissions for a synthesis run and produce a carbon balance record.';
+    description: 'Recalculates net tCO₂e from origin, process, and fate components and evaluates D3 compliance.';
     displayName: 'Compute Carbon Balance';
     modifiedEntities: {
       CarbonBalance: {
